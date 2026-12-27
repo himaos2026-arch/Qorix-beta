@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">QORIX BETA</string>
+    <string name="autopilot_description">Lets you control your phone by voice. QORIX reads the screen only to tap or type what you ask, and does not save or send it.</string>
+</resources>

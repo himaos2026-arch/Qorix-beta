@@ -1,0 +1,17 @@
+QORIX BETA: Terms and Privacy (test version)
+
+This is a preview build, not a launched product.
+
+What we keep: your name, language, and the study and chat items you save. You use QORIX as a guest, without an email or password. A hidden guest ID keeps your data separate from other people's.
+
+What is sent to AI services: your questions, and photos you choose to solve, go through the QORIX server to AI and web search providers. Do not send private information.
+
+Voice: your phone's speech service turns speech into text.
+
+Voice Autopilot: optional. If you turn it on, QORIX can read your screen to carry out your commands. It does not save or send what is on your screen.
+
+AI answers can be wrong. Check important answers.
+
+If you are under 18, ask a parent or guardian before using QORIX.
+
+Uninstalling the app removes data stored on the phone. It does not remove data already saved online.
