@@ -61,10 +61,14 @@ jobs:
       - name: Install and launch on Android 10 emulator
         run: |
           ADB="$ANDROID_HOME/platform-tools/adb"
-          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
-            --name qorix-android-10 \
-            --package "system-images;android-29;google_apis;x86_64" \
-            --device pixel_2
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
+            -f \
+            -n qorix-android-10 \
+            -k "system-images;android-29;google_apis;x86_64" \
+            -d pixel_2
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx qorix-android-10
           "$ANDROID_HOME/emulator/emulator" \
             -avd qorix-android-10 \
             -no-window \
@@ -74,7 +78,7 @@ jobs:
             -no-snapshot \
             > /tmp/qorix-emulator.log 2>&1 &
           sleep 10
-          if ! pgrep -f 'emulator.*qorix-android-10' >/dev/null; then
+          if ! kill -0 "$(pgrep -f '^.*emulator.*-avd qorix-android-10' | head -n 1)" 2>/dev/null; then
             cat /tmp/qorix-emulator.log
             exit 1
           fi
