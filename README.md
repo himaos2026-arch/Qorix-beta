@@ -51,7 +51,7 @@ Some AI, account, and integration features require your own Firebase setup, prov
 
 ### Install the Android app
 
-To install the latest published APK on an Android phone, download [QORIX-v1.0.0-debug.apk](https://github.com/himaos2026-arch/Qorix-beta/releases/download/v1.0.0/QORIX-v1.0.0-debug.apk) from the [QORIX v1.0.0 release](https://github.com/himaos2026-arch/Qorix-beta/releases/tag/v1.0.0). No Android SDK or Android Studio is needed on the phone.
+To install the latest published APK on an Android phone running Android 10 or newer, download [QORIX-v1.0.1.apk](https://github.com/himaos2026-arch/Qorix-beta/releases/download/v1.0.1/QORIX-v1.0.1.apk) from the [QORIX v1.0.1 release](https://github.com/himaos2026-arch/Qorix-beta/releases/tag/v1.0.1). No Android SDK or Android Studio is needed on the phone.
 
 1. Open the downloaded APK on your phone.
 2. If Android asks, allow your browser or Files app to install unknown apps.
