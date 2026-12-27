@@ -65,6 +65,7 @@ import com.example.domain.parseEpistemicStatus
 import com.example.ui.AiRunState
 import com.example.ui.components.AiRunBanner
 import com.example.ui.components.DeepfindCard
+import com.example.ui.components.DetailBlock
 import com.example.ui.components.EmptyStateCard
 import com.example.ui.components.SectionHeader
 import com.example.ui.components.StatusPill
