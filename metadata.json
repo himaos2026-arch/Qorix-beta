@@ -1,0 +1,6 @@
+{
+  "name": "DEEPFIND",
+  "description": "Personal AI organization with a 9-agent AI team (CEO, Research, Math, Coding, Exam, Analyst, Creative, Security, Personal Assistant), autonomous meetings, math lab, and exam intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

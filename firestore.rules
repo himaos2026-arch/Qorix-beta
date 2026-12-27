@@ -1,0 +1,251 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global hardened helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidStringArray(listVal, maxItems) {
+      return listVal is list &&
+             listVal.size() <= maxItems &&
+             (listVal.size() == 0 || listVal[0] is string);
+    }
+
+    // --- Entity validation blueprints ---
+    function isValidAgentTask(data, userId) {
+      return data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+             data.prompt is string && data.prompt.size() >= 1 && data.prompt.size() <= 4000 &&
+             data.department is string && data.department.size() >= 1 && data.department.size() <= 60 &&
+             data.status in ['PENDING', 'RUNNING', 'COMPLETED', 'FAILED'] &&
+             isValidStringArray(data.selectedAgentIds, 10) &&
+             data.planSummary is string && data.planSummary.size() <= 2000 &&
+             data.agentContributions is string && data.agentContributions.size() <= 16000 &&
+             data.synthesis is string && data.synthesis.size() <= 12000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMeetingRecord(data, userId) {
+      return data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+             data.meetingType is string && data.meetingType.size() >= 1 && data.meetingType.size() <= 80 &&
+             data.agenda is string && data.agenda.size() >= 1 && data.agenda.size() <= 2000 &&
+             isValidStringArray(data.participantIds, 10) &&
+             data.chairpersonId is string && data.chairpersonId.size() >= 1 && data.chairpersonId.size() <= 64 &&
+             data.status in ['DRAFT', 'COMPLETED', 'PAUSED', 'CANCELLED'] &&
+             data.rounds is int && data.rounds >= 1 && data.rounds <= 5 &&
+             data.transcriptText is string && data.transcriptText.size() <= 24000 &&
+             data.summary is string && data.summary.size() <= 4000 &&
+             isValidStringArray(data.decisions, 20) &&
+             isValidStringArray(data.actionItems, 20) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidResearchProject(data, userId) {
+      return data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+             data.area is string && data.area.size() >= 1 && data.area.size() <= 80 &&
+             data.problemStatement is string && data.problemStatement.size() >= 1 && data.problemStatement.size() <= 4000 &&
+             data.epistemicStatus in ['OPEN_CONJECTURE', 'EXPERIMENTAL', 'DRAFT_ANALYSIS', 'COUNTEREXAMPLE_FOUND', 'REFUTED'] &&
+             data.findings is string && data.findings.size() <= 20000 &&
+             data.failedApproaches is string && data.failedApproaches.size() <= 6000 &&
+             data.lastExperimentSummary is string && data.lastExperimentSummary.size() <= 4000 &&
+             data.checkpointNote is string && data.checkpointNote.size() <= 2000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidExamReport(data, userId) {
+      return data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+             data.board is string && data.board.size() >= 1 && data.board.size() <= 60 &&
+             data.classLevel is string && data.classLevel.size() >= 1 && data.classLevel.size() <= 40 &&
+             data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 80 &&
+             data.mode in ['ANSWER_GENERATOR', 'AUTO_CHECK', 'PYQ_ANALYSIS'] &&
+             data.answerStyle is string && data.answerStyle.size() >= 1 && data.answerStyle.size() <= 60 &&
+             data.sourceQuestionText is string && data.sourceQuestionText.size() <= 6000 &&
+             data.outputText is string && data.outputText.size() <= 24000 &&
+             data.disclaimer is string && data.disclaimer.size() >= 1 && data.disclaimer.size() <= 400 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMemoryItem(data, userId) {
+      return data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.content is string && data.content.size() >= 1 && data.content.size() <= 2000 &&
+             data.category in ['PREFERENCE', 'PROJECT', 'DECISION', 'STUDY', 'RESEARCH'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCompanionMessage(data, userId) {
+      return data.userId == userId &&
+             data.isUser is bool &&
+             data.agentNumber is int && data.agentNumber >= 1 && data.agentNumber <= 9 &&
+             data.agentName is string && data.agentName.size() >= 1 && data.agentName.size() <= 80 &&
+             data.text is string && data.text.size() >= 1 && data.text.size() <= 24000 &&
+             data.rememberedNote is string && data.rememberedNote.size() <= 300 &&
+             data.timestampMs is int && data.timestampMs > 0 &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidAuditLog(data, userId) {
+      return data.userId == userId &&
+             data.eventType is string && data.eventType.size() >= 1 && data.eventType.size() <= 80 &&
+             data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 500 &&
+             data.actor is string && data.actor.size() >= 1 && data.actor.size() <= 100 &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    // --- User-scoped subcollections ---
+    match /users/{userId} {
+      allow read, write: if false;
+
+      match /tasks/{taskId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(taskId);
+        allow create: if isOwner(userId) &&
+                         isValidId(taskId) &&
+                         incoming().keys().hasAll(['userId', 'title', 'prompt', 'department', 'status', 'selectedAgentIds', 'planSummary', 'agentContributions', 'synthesis', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'prompt', 'department', 'status', 'selectedAgentIds', 'planSummary', 'agentContributions', 'synthesis', 'createdAt', 'updatedAt']) &&
+                         isValidAgentTask(incoming(), userId);
+        allow update: if isOwner(userId) &&
+                         isValidId(taskId) &&
+                         isValidAgentTask(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'status', 'selectedAgentIds', 'planSummary', 'agentContributions', 'synthesis', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(taskId);
+      }
+
+      match /meetings/{meetingId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(meetingId);
+        allow create: if isOwner(userId) &&
+                         isValidId(meetingId) &&
+                         incoming().keys().hasAll(['userId', 'title', 'meetingType', 'agenda', 'participantIds', 'chairpersonId', 'status', 'rounds', 'transcriptText', 'summary', 'decisions', 'actionItems', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'meetingType', 'agenda', 'participantIds', 'chairpersonId', 'status', 'rounds', 'transcriptText', 'summary', 'decisions', 'actionItems', 'createdAt', 'updatedAt']) &&
+                         isValidMeetingRecord(incoming(), userId);
+        allow update: if isOwner(userId) &&
+                         isValidId(meetingId) &&
+                         isValidMeetingRecord(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'status', 'transcriptText', 'summary', 'decisions', 'actionItems', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(meetingId);
+      }
+
+      match /research/{projectId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(projectId);
+        allow create: if isOwner(userId) &&
+                         isValidId(projectId) &&
+                         incoming().keys().hasAll(['userId', 'title', 'area', 'problemStatement', 'epistemicStatus', 'findings', 'failedApproaches', 'lastExperimentSummary', 'checkpointNote', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'area', 'problemStatement', 'epistemicStatus', 'findings', 'failedApproaches', 'lastExperimentSummary', 'checkpointNote', 'createdAt', 'updatedAt']) &&
+                         isValidResearchProject(incoming(), userId);
+        allow update: if isOwner(userId) &&
+                         isValidId(projectId) &&
+                         isValidResearchProject(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'area', 'problemStatement', 'epistemicStatus', 'findings', 'failedApproaches', 'lastExperimentSummary', 'checkpointNote', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(projectId);
+      }
+
+      match /exams/{reportId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(reportId);
+        allow create: if isOwner(userId) &&
+                         isValidId(reportId) &&
+                         incoming().keys().hasAll(['userId', 'title', 'board', 'classLevel', 'subject', 'mode', 'answerStyle', 'sourceQuestionText', 'outputText', 'disclaimer', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'board', 'classLevel', 'subject', 'mode', 'answerStyle', 'sourceQuestionText', 'outputText', 'disclaimer', 'createdAt', 'updatedAt']) &&
+                         isValidExamReport(incoming(), userId);
+        allow update: if isOwner(userId) &&
+                         isValidId(reportId) &&
+                         isValidExamReport(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'outputText', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(reportId);
+      }
+
+      match /memories/{memoryId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(memoryId);
+        allow create: if isOwner(userId) &&
+                         isValidId(memoryId) &&
+                         incoming().keys().hasAll(['userId', 'title', 'content', 'category', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'content', 'category', 'createdAt', 'updatedAt']) &&
+                         isValidMemoryItem(incoming(), userId);
+        allow update: if isOwner(userId) &&
+                         isValidId(memoryId) &&
+                         isValidMemoryItem(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'content', 'category', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(memoryId);
+      }
+
+      match /companionMessages/{msgId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(msgId);
+        allow create: if isOwner(userId) &&
+                         isValidId(msgId) &&
+                         incoming().keys().hasAll(['userId', 'isUser', 'agentNumber', 'agentName', 'text', 'rememberedNote', 'timestampMs', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'isUser', 'agentNumber', 'agentName', 'text', 'rememberedNote', 'timestampMs', 'createdAt']) &&
+                         isValidCompanionMessage(incoming(), userId);
+        allow update: if isOwner(userId) &&
+                         isValidId(msgId) &&
+                         isValidCompanionMessage(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['rememberedNote']);
+        allow delete: if isOwner(userId) && isValidId(msgId);
+      }
+
+      // Append-only audit logs (users may read/create/delete their own history on full wipe, never mutate past logs)
+      match /auditLogs/{logId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(logId);
+        allow create: if isOwner(userId) &&
+                         isValidId(logId) &&
+                         incoming().keys().hasAll(['userId', 'eventType', 'summary', 'actor', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'eventType', 'summary', 'actor', 'createdAt']) &&
+                         isValidAuditLog(incoming(), userId);
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(logId);
+      }
+    }
+  }
+}

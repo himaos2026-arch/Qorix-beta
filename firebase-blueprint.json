@@ -1,0 +1,157 @@
+{
+  "entities": {
+    "AgentTask": {
+      "title": "AgentTask",
+      "description": "A user-submitted mission orchestrated across the 9-agent DEEPFIND AI team.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Short title of the task or mission." },
+        "prompt": { "type": "string", "description": "Original user prompt or mission brief." },
+        "department": { "type": "string", "description": "Primary department handling the mission." },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "RUNNING", "COMPLETED", "FAILED"],
+          "description": "Current execution status."
+        },
+        "selectedAgentIds": { "type": "array", "description": "IDs of participating specialist agents (max 10)." },
+        "planSummary": { "type": "string", "description": "CEO Agent orchestration plan." },
+        "agentContributions": { "type": "string", "description": "Traceable specialist agent outputs and critiques." },
+        "synthesis": { "type": "string", "description": "Final synthesized answer." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "title", "prompt", "department", "status", "selectedAgentIds", "planSummary", "agentContributions", "synthesis", "createdAt", "updatedAt"]
+    },
+    "MeetingRecord": {
+      "title": "MeetingRecord",
+      "description": "A structured AI-only boardroom meeting executed by selected specialist agents.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Meeting title." },
+        "meetingType": { "type": "string", "description": "Category such as Executive Board or Mathematics Meeting." },
+        "agenda": { "type": "string", "description": "Agenda or topic to investigate." },
+        "participantIds": { "type": "array", "description": "Agent IDs participating in the meeting (max 10)." },
+        "chairpersonId": { "type": "string", "description": "Agent ID chairing the meeting." },
+        "status": {
+          "type": "string",
+          "enum": ["DRAFT", "COMPLETED", "PAUSED", "CANCELLED"],
+          "description": "Lifecycle status of the meeting."
+        },
+        "rounds": { "type": "integer", "description": "Discussion round limit (1-5)." },
+        "transcriptText": { "type": "string", "description": "Full traceable dialogue transcript." },
+        "summary": { "type": "string", "description": "Executive summary of the meeting." },
+        "decisions": { "type": "array", "description": "Recorded decisions (max 20)." },
+        "actionItems": { "type": "array", "description": "Follow-up tasks (max 20)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "title", "meetingType", "agenda", "participantIds", "chairpersonId", "status", "rounds", "transcriptText", "summary", "decisions", "actionItems", "createdAt", "updatedAt"]
+    },
+    "ResearchProject": {
+      "title": "ResearchProject",
+      "description": "Mathematics or scientific research investigation tracked with epistemic status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Research topic or conjecture name." },
+        "area": { "type": "string", "description": "Mathematical or scientific discipline." },
+        "problemStatement": { "type": "string", "description": "Formal or natural problem statement." },
+        "epistemicStatus": {
+          "type": "string",
+          "enum": ["OPEN_CONJECTURE", "EXPERIMENTAL", "DRAFT_ANALYSIS", "COUNTEREXAMPLE_FOUND", "REFUTED"],
+          "description": "Honest verification status; never claims an open problem is solved without formal proof."
+        },
+        "findings": { "type": "string", "description": "Structured research notes and hypotheses." },
+        "failedApproaches": { "type": "string", "description": "Recorded dead ends and critiques." },
+        "lastExperimentSummary": { "type": "string", "description": "Output from deterministic on-device mathematical experiments." },
+        "checkpointNote": { "type": "string", "description": "Resume checkpoint note." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "title", "area", "problemStatement", "epistemicStatus", "findings", "failedApproaches", "lastExperimentSummary", "checkpointNote", "createdAt", "updatedAt"]
+    },
+    "ExamReport": {
+      "title": "ExamReport",
+      "description": "Exam Intelligence report for answer generation, AutoCheck evaluation, or PYQ analysis.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Report title." },
+        "board": { "type": "string", "description": "Curriculum board (e.g. CBSE, ICSE, IB)." },
+        "classLevel": { "type": "string", "description": "Class or grade level." },
+        "subject": { "type": "string", "description": "Academic subject." },
+        "mode": {
+          "type": "string",
+          "enum": ["ANSWER_GENERATOR", "AUTO_CHECK", "PYQ_ANALYSIS"],
+          "description": "Type of exam intelligence run."
+        },
+        "answerStyle": { "type": "string", "description": "Answer formatting style." },
+        "sourceQuestionText": { "type": "string", "description": "Input prompt or question paper text." },
+        "outputText": { "type": "string", "description": "Generated answers, evaluation, or analysis." },
+        "disclaimer": { "type": "string", "description": "Disclosure stating scores are AI estimates, not official results." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "title", "board", "classLevel", "subject", "mode", "answerStyle", "sourceQuestionText", "outputText", "disclaimer", "createdAt", "updatedAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "User-approved long-term personal memory item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Memory label." },
+        "content": { "type": "string", "description": "Approved fact, preference, or project context." },
+        "category": {
+          "type": "string",
+          "enum": ["PREFERENCE", "PROJECT", "DECISION", "STUDY", "RESEARCH"],
+          "description": "Memory classification."
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "title", "content", "category", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security and agent execution audit event.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "eventType": { "type": "string", "description": "Event category." },
+        "summary": { "type": "string", "description": "Short factual summary of the event." },
+        "actor": { "type": "string", "description": "Agent or user actor name." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "eventType", "summary", "actor", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/AgentTask" },
+      "description": "User-scoped multi-agent collaboration missions and tasks."
+    },
+    "/users/{userId}/meetings/{meetingId}": {
+      "schema": { "$ref": "#/entities/MeetingRecord" },
+      "description": "User-scoped AI boardroom meeting records and transcripts."
+    },
+    "/users/{userId}/research/{projectId}": {
+      "schema": { "$ref": "#/entities/ResearchProject" },
+      "description": "User-scoped mathematics and scientific research projects."
+    },
+    "/users/{userId}/exams/{reportId}": {
+      "schema": { "$ref": "#/entities/ExamReport" },
+      "description": "User-scoped exam intelligence reports."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "User-scoped approved long-term personal memories."
+    },
+    "/users/{userId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "User-scoped immutable security and execution audit logs."
+    }
+  }
+}

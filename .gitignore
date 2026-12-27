@@ -1,0 +1,57 @@
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+secrets/
+credentials/
+service-account*.json
+
+# Android / Gradle
+.gradle/
+.kotlin/
+**/build/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Signing credentials
+*.jks
+*.keystore
+key.properties
+my-upload-key.*
+
+# Firebase local configuration (provide your own project configuration)
+# Uncomment the next line if you do not want to publish this client config:
+# app/google-services.json
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+backend/data/
+
+# IDE and editor
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
