@@ -10,12 +10,12 @@ plugins {
 
 android {
   namespace = "com.example"
-  compileSdk { version = release(37) { minorApiLevel = 0 } }
+  compileSdk { version = release(35) { minorApiLevel = 0 } }
 
   defaultConfig {
     applicationId = "com.aistudio.deepfind.kqvxzm"
     minSdk = 24
-    targetSdk = 37
+    targetSdk = 35
     versionCode = 1
     versionName = "1.0"
 
