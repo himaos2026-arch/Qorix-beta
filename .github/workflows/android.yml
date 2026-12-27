@@ -34,7 +34,14 @@ jobs:
             "build-tools;36.0.0" \
             "system-images;android-29;google_apis;x86_64"
 
+      - name: Restore debug signing keystore
+        uses: actions/cache/restore@v4
+        with:
+          path: debug.keystore
+          key: qorix-debug-keystore-v1
+
       - name: Create debug keystore
+        id: create-keystore
         run: |
           if [ ! -f ./debug.keystore ]; then
             keytool -genkeypair -v \
@@ -46,6 +53,9 @@ jobs:
               -keysize 2048 \
               -validity 10000 \
               -dname "CN=Android Debug,O=Android,C=US"
+            echo "created=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "created=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Build debug APK
@@ -55,8 +65,16 @@ jobs:
 
       - name: Verify APK signature
         run: |
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose \
-            app/build/outputs/apk/debug/app-debug.apk
+          APK_PATH="$(find app/build/outputs/apk/debug -name '*.apk' -print -quit)"
+          test -n "$APK_PATH"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$APK_PATH"
+
+      - name: Save debug signing keystore
+        if: steps.create-keystore.outputs.created == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: debug.keystore
+          key: qorix-debug-keystore-v1
 
       - name: Install and launch on Android 10 emulator
         run: |
