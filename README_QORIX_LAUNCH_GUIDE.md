@@ -3,10 +3,13 @@
 **Made by Athokpam Labs · Founder: BISHANTA ATHOKPAM (14 yrs old)**
 
 ## 1. Prerequisites
-- Android Studio Ladybug (or newer) with JDK 17 & Android SDK 35
+- Android Studio Ladybug (or newer) with JDK 17 & Android SDK 36
 - A Firebase project with **Authentication**, **Cloud Firestore**, and **Firebase AI Logic** enabled
 
-## 2. Configure Firebase (Real Auth + Firestore)
+## 2. Install the published APK
+On an Android phone, download [QORIX-v1.0.0-debug.apk](https://github.com/himaos2026-arch/Qorix-beta/releases/download/v1.0.0/QORIX-v1.0.0-debug.apk) from the [v1.0.0 release](https://github.com/himaos2026-arch/Qorix-beta/releases/tag/v1.0.0). Open the downloaded file, allow your browser or Files app to install unknown apps if prompted, then tap **Install**. Installing the APK does not require Android Studio or the Android SDK.
+
+## 3. Configure Firebase (Real Auth + Firestore)
 1. Download `google-services.json` from Firebase Console for package `com.aistudio.deepfind.kqvxzm` and place it in `app/google-services.json`.
 2. In Firebase Console → **Authentication → Sign-in method**, enable:
    - **Google** (add your debug & release SHA-1 fingerprints from `./gradlew signingReport`)
@@ -17,15 +20,15 @@
    firebase deploy --only firestore:rules
    ```
 
-## 3. Enable Power-Button Digital Assistant (On Device)
+## 4. Enable Power-Button Digital Assistant (On Device)
 After installing the app on Android:
 - Open **Settings → Apps → Default apps → Digital assistant app → QORIX**
 - Long-press the hardware power button from any screen to open the floating **QORIX** assistant overlay.
 
-## 4. Connect Live MCP Servers (JSON-RPC 2.0)
+## 5. Connect Live MCP Servers (JSON-RPC 2.0)
 Open **Settings → MCP Server Hub** inside QORIX, paste your HTTPS MCP endpoint + Bearer token (Slack, Gmail, GitHub, Notion, PostgreSQL, or Custom MCP), and tap **Test & Sync** (`initialize` → `tools/list`).
 
-## 5. Build Signed Release APK / Play Store AAB
+## 6. Build Signed Release APK / Play Store AAB
 ```bash
 ./gradlew assembleRelease   # Signed APK
 ./gradlew bundleRelease     # Play Store App Bundle (.aab)

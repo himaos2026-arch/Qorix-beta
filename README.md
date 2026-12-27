@@ -39,6 +39,16 @@ The project is intended to provide a unified place for AI-assisted conversations
 
 ## Getting started
 
+### Install the Android app
+
+To install the latest published APK on an Android phone, download [QORIX-v1.0.0-debug.apk](https://github.com/himaos2026-arch/Qorix-beta/releases/download/v1.0.0/QORIX-v1.0.0-debug.apk) from the [QORIX v1.0.0 release](https://github.com/himaos2026-arch/Qorix-beta/releases/tag/v1.0.0). No Android SDK or Android Studio is needed on the phone.
+
+1. Open the downloaded APK on your phone.
+2. If Android asks, allow your browser or Files app to install unknown apps.
+3. Return to the APK and tap **Install**.
+
+This is a debug build; Firebase sign-in and other connected services may require your own configuration.
+
 ### Requirements
 
 - Android Studio and a compatible Android SDK for the Android app.
