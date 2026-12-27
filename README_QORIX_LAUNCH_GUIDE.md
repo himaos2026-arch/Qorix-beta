@@ -11,6 +11,14 @@ On an Android phone, download [QORIX-v1.0.0-debug.apk](https://github.com/himaos
 
 **QORIX 2 launches January 12, 2027.**
 
+## QORIX features
+- Nine AI specialists with automatic routing and multi-agent board meetings.
+- Study, exam assistance, research projects, and saved conversation memories.
+- Android voice-assistant access and one-tap email, messaging, calendar, and phone actions.
+- Optional MCP connections for services such as Slack, Gmail, GitHub, Notion, and PostgreSQL.
+
+AI services and integrations may require Firebase/provider configuration, Android permissions, and your own MCP endpoints.
+
 ## 3. Configure Firebase (Real Auth + Firestore)
 1. Download `google-services.json` from Firebase Console for package `com.aistudio.deepfind.kqvxzm` and place it in `app/google-services.json`.
 2. In Firebase Console → **Authentication → Sign-in method**, enable:

@@ -21,6 +21,16 @@ QORIX is a multi-platform software project combining an Android application with
 
 The project is intended to provide a unified place for AI-assisted conversations, research and productivity workflows. Capabilities depend on the configured services, credentials, and integrations.
 
+## QORIX features
+
+- **Nine AI specialists** with automatic routing, plus multi-agent board meetings.
+- **Learning and research tools**, including exam assistance, study support, and saved research projects.
+- **Voice assistant access** through Android's default digital assistant, with voice input and one-tap actions.
+- **Workspace actions** for launching email, messaging, calendar, and phone apps with prepared content.
+- **Optional MCP integrations** for services such as Slack, Gmail, GitHub, Notion, and PostgreSQL, using your configured server endpoints.
+
+Some AI, account, and integration features require your own Firebase setup, provider credentials, Android permissions, or MCP server configuration.
+
 ## Repository contents
 
 - `app/` — native Android application source (Kotlin and Jetpack Compose).
