@@ -1,7 +1,6 @@
 package com.example
 
 import android.os.Bundle
-import androidx.compose.ui.draw.rotate
 import com.example.ui.screens.AuthScreen
 import androidx.compose.ui.Alignment
 import androidx.activity.ComponentActivity
@@ -106,24 +105,10 @@ class MainActivity : ComponentActivity() {
             DeepfindTheme(themeMode = prefs.themeMode) {
                 Box(modifier = Modifier.fillMaxSize()) {
                     DeepfindAppRoot(prefsStore = prefsStore)
-                    DemoWatermark(modifier = Modifier.align(Alignment.Center))
                 }
             }
         }
     }
-}
-
-/** Drawn over every screen. Plain text does not block touches. */
-@Composable
-private fun DemoWatermark(modifier: Modifier = Modifier) {
-    Text(
-        text = "DEMO by Athokpam Labs\nPreview, not a real launch",
-        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.12f),
-        style = MaterialTheme.typography.headlineMedium,
-        maxLines = 2,
-        modifier = modifier.rotate(-30f)
-    )
 }
 
 @Composable

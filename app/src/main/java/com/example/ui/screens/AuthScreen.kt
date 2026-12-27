@@ -65,6 +65,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.core.GuestSignInErrorFormatter
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -286,10 +287,10 @@ fun AuthScreen(onAuthSuccess: () -> Unit) {
                         errorMessage = null
                         Firebase.auth.signInAnonymously()
                             .addOnSuccessListener { onAuthSuccess() }
-                            .addOnFailureListener {
-                                Log.e("Auth", "Guest sign-in failed", it)
+                            .addOnFailureListener { error ->
+                                Log.e("Auth", "Guest sign-in failed", error)
                                 busy = false
-                                errorMessage = "Could not start. Check your internet and try again."
+                                errorMessage = GuestSignInErrorFormatter.format(error)
                             }
                     },
                     shape = RoundedCornerShape(14.dp),

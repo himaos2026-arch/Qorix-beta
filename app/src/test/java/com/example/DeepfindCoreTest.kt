@@ -1,14 +1,54 @@
 package com.example
 
+import com.example.core.GuestSignInErrorFormatter
 import com.example.core.MathComputeEngine
 import com.example.domain.AgentCatalog
 import com.example.domain.Department
+import com.google.firebase.FirebaseNetworkException
+import com.google.firebase.auth.FirebaseAuthException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DeepfindCoreTest {
+
+    @Test
+    fun guestSignInFailureOnlyReportsConnectionIssueForNetworkErrors() {
+        assertTrue(
+            GuestSignInErrorFormatter.format(FirebaseNetworkException("network unavailable"))
+                .contains("internet connection")
+        )
+        assertTrue(
+            GuestSignInErrorFormatter.format(
+                FirebaseAuthException("ERROR_NETWORK_REQUEST_FAILED", "network unavailable")
+            ).contains("internet connection")
+        )
+        assertTrue(
+            GuestSignInErrorFormatter.format(
+                FirebaseAuthException("ERROR_OPERATION_NOT_ALLOWED", "disabled")
+            ).contains("Enable Anonymous sign-in")
+        )
+        assertTrue(
+            GuestSignInErrorFormatter.format(
+                FirebaseAuthException("ERROR_APP_NOT_AUTHORIZED", "package mismatch")
+            ).contains("package name")
+        )
+        assertTrue(
+            GuestSignInErrorFormatter.format(
+                FirebaseAuthException("ERROR_TOO_MANY_REQUESTS", "throttled")
+            ).contains("Wait a few minutes")
+        )
+        assertTrue(
+            GuestSignInErrorFormatter.format(
+                FirebaseAuthException("ERROR_UNKNOWN", "unknown")
+            ).contains("ERROR_UNKNOWN")
+        )
+        assertFalse(
+            GuestSignInErrorFormatter.format(IllegalStateException("unknown"))
+                .contains("internet")
+        )
+    }
 
     @Test
     fun catalogHasExactlyNineUniqueAgentsMatchingTeamRoster() {

@@ -107,9 +107,10 @@ npm test
 
 1. Open the repository root in Android Studio.
 2. Configure your own Firebase project and place its Android configuration file at `app/google-services.json` if your build setup requires it.
-3. Create/configure the root `.env` using `.env.example` as a reference. Add only your own local development credentials.
-4. Sync Gradle.
-5. Run the app on an emulator or a physical Android device.
+3. In Firebase Console, enable **Authentication → Sign-in method → Anonymous**. The Android **Get Started** button uses anonymous Firebase sign-in.
+4. Create/configure the root `.env` using `.env.example` as a reference. Add only your own local development credentials.
+5. Sync Gradle.
+6. Run the app on an emulator or a physical Android device.
 
 Do not use another developer's signing keystore or credentials. Configure your own release signing credentials outside source control.
 
