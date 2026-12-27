@@ -138,6 +138,29 @@ fun StatusPill(
 }
 
 @Composable
+fun DetailBlock(title: String, text: String, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.primary
+        )
+        Text(
+            text = text,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+    }
+}
+
+@Composable
 fun SectionHeader(
     title: String,
     subtitle: String? = null,
@@ -221,7 +244,6 @@ fun AgentAvatar(
         label = "eyePhase_$number"
     )
 
-    val eyeRangePx = sizeDp * 0.085f
     Box(
         modifier = modifier
             .size(sizeDp.dp)

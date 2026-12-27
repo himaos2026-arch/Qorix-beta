@@ -551,7 +551,7 @@ class DeepfindViewModel(
             preferencesStore.setUserProfileOnboarding(cleanName, true)
             preferencesStore.setLanguage(language)
             preferencesStore.setOnboardingCompleted(true)
-            repository.addMemory("User Full Name", cleanName, MemoryCategory.PROFILE)
+            repository.addMemory("User Full Name", cleanName, MemoryCategory.PREFERENCE)
             repository.addMemory("Preferred Language", language, MemoryCategory.PREFERENCE)
             _notice.value = "Welcome, $cleanName."
         }
@@ -620,8 +620,8 @@ class DeepfindViewModel(
     }
 
     private fun extractCodeArtifacts(raw: String): Pair<String, List<CodeArtifact>> {
-        val regex = Regex("```([a-zA-Z0-9+#._-]*)\s*\n([\s\S]*?)```")
-        val fileHintRegex = Regex("^(?://|#|--|/\*)\s*([\w./-]+\.[a-zA-Z0-9]+|Dockerfile|docker-compose\.ya?ml)")
+        val regex = Regex("""```([a-zA-Z0-9+#._-]*)\s*\n([\s\S]*?)```""")
+        val fileHintRegex = Regex("""^(?://|#|--|/\*)\s*([\w./-]+\.[a-zA-Z0-9]+|Dockerfile|docker-compose\.ya?ml)""")
         val artifacts = mutableListOf<CodeArtifact>()
         var index = 1
         val prose = regex.replace(raw) { match ->
