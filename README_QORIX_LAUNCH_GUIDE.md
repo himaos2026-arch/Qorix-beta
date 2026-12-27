@@ -9,6 +9,8 @@
 ## 2. Install the published APK
 On an Android phone, download [QORIX-v1.0.0-debug.apk](https://github.com/himaos2026-arch/Qorix-beta/releases/download/v1.0.0/QORIX-v1.0.0-debug.apk) from the [v1.0.0 release](https://github.com/himaos2026-arch/Qorix-beta/releases/tag/v1.0.0). Open the downloaded file, allow your browser or Files app to install unknown apps if prompted, then tap **Install**. Installing the APK does not require Android Studio or the Android SDK.
 
+**QORIX 2 is also planned for release.** Its launch details will be announced separately.
+
 ## 3. Configure Firebase (Real Auth + Firestore)
 1. Download `google-services.json` from Firebase Console for package `com.aistudio.deepfind.kqvxzm` and place it in `app/google-services.json`.
 2. In Firebase Console → **Authentication → Sign-in method**, enable:
