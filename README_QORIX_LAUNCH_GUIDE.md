@@ -7,7 +7,7 @@
 - A Firebase project with **Authentication**, **Cloud Firestore**, and **Firebase AI Logic** enabled
 
 ## 2. Install the published APK
-On an Android phone running Android 10 or newer, download [QORIX-v1.0.1.apk](https://github.com/himaos2026-arch/Qorix-beta/releases/download/v1.0.1/QORIX-v1.0.1.apk) from the [v1.0.1 release](https://github.com/himaos2026-arch/Qorix-beta/releases/tag/v1.0.1). Open the downloaded file, allow your browser or Files app to install unknown apps if prompted, then tap **Install**. Installing the APK does not require Android Studio or the Android SDK.
+On an Android phone running Android 10 or newer, download [QORIX-v1.1.2.apk](https://github.com/himaos2026-arch/Qorix-beta/releases/download/v1.1.2/QORIX-v1.1.2.apk) from the [v1.1.2 release](https://github.com/himaos2026-arch/Qorix-beta/releases/tag/v1.1.2). Open the downloaded file, allow your browser or Files app to install unknown apps if prompted, then tap **Install**. Installing the APK does not require Android Studio or the Android SDK.
 
 **QORIX 2 launches January 12, 2027.**
 
@@ -21,10 +21,8 @@ AI services and integrations may require Firebase/provider configuration, Androi
 
 ## 3. Configure Firebase (Real Auth + Firestore)
 1. Download `google-services.json` from Firebase Console for package `com.aistudio.deepfind.kqvxzm` and place it in `app/google-services.json`.
-2. In Firebase Console → **Authentication → Sign-in method**, enable:
-   - **Google** (add your debug & release SHA-1 fingerprints from `./gradlew signingReport`)
-   - **Email/Password**
-3. Set your Web Client ID in `local.properties` or `AuthHelper.kt` for Android Credential Manager Google Sign-In.
+2. In Firebase Console → **Authentication → Sign-in method**, enable **Anonymous**. The app's **Get Started** button uses anonymous sign-in.
+3. Configure Cloud Firestore and Firebase AI Logic for the same project.
 4. Deploy per-UID Firestore security rules:
    ```bash
    firebase deploy --only firestore:rules
