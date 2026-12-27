@@ -1,6 +1,7 @@
 package com.example
 
 import com.example.core.MathComputeEngine
+import com.example.core.GuestSignInErrorFormatter
 import com.example.domain.AgentCatalog
 import com.example.domain.Department
 import org.junit.Assert.assertEquals
@@ -9,6 +10,27 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DeepfindCoreTest {
+
+    @Test
+    fun guestSignInExplainsWhenAnonymousProviderIsDisabled() {
+        val message = GuestSignInErrorFormatter.format(
+            errorCode = "ERROR_OPERATION_NOT_ALLOWED",
+            message = "Operation not allowed"
+        )
+
+        assertTrue(message.contains("Anonymous"))
+        assertFalse(message.contains("internet"))
+    }
+
+    @Test
+    fun guestSignInOnlySuggestsInternetCheckForNetworkErrors() {
+        val message = GuestSignInErrorFormatter.format(
+            errorCode = "ERROR_NETWORK_REQUEST_FAILED",
+            message = "A network error occurred"
+        )
+
+        assertTrue(message.contains("internet connection"))
+    }
 
     @Test
     fun catalogHasExactlyNineUniqueAgentsMatchingTeamRoster() {

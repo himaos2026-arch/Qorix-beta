@@ -51,13 +51,13 @@ Some AI, account, and integration features require your own Firebase setup, prov
 
 ### Install the Android app
 
-To install the latest published APK on an Android phone running Android 10 or newer, download [QORIX-v1.0.1.apk](https://github.com/himaos2026-arch/Qorix-beta/releases/download/v1.0.1/QORIX-v1.0.1.apk) from the [QORIX v1.0.1 release](https://github.com/himaos2026-arch/Qorix-beta/releases/tag/v1.0.1). No Android SDK or Android Studio is needed on the phone.
+To install the latest published APK on an Android phone running Android 10 or newer, download [QORIX-v1.1.2.apk](https://github.com/himaos2026-arch/Qorix-beta/releases/download/v1.1.2/QORIX-v1.1.2.apk) from the [QORIX v1.1.2 release](https://github.com/himaos2026-arch/Qorix-beta/releases/tag/v1.1.2). No Android SDK or Android Studio is needed on the phone.
 
 1. Open the downloaded APK on your phone.
 2. If Android asks, allow your browser or Files app to install unknown apps.
 3. Return to the APK and tap **Install**.
 
-This is a debug build; Firebase sign-in and other connected services may require your own configuration.
+This is a debug build. The **Get Started** button uses Firebase anonymous sign-in; the Firebase project configured for the APK must have **Authentication → Sign-in method → Anonymous** enabled. Connected services may also require your own configuration.
 
 **QORIX 2 launches January 12, 2027.**
 
@@ -106,7 +106,7 @@ npm test
 ### 3. Configure and run Android
 
 1. Open the repository root in Android Studio.
-2. Configure your own Firebase project and place its Android configuration file at `app/google-services.json` if your build setup requires it.
+2. Configure your own Firebase project, enable **Authentication → Sign-in method → Anonymous**, and place its Android configuration file at `app/google-services.json`.
 3. Create/configure the root `.env` using `.env.example` as a reference. Add only your own local development credentials.
 4. Sync Gradle.
 5. Run the app on an emulator or a physical Android device.

@@ -3,6 +3,7 @@ package com.example.ui.screens
 import android.util.Log
 import androidx.compose.animation.AnimatedContent
 import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.auth.auth
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -84,6 +85,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import com.example.ui.theme.EmeraldAccent
 import com.example.domain.AgentCatalog
+import com.example.core.GuestSignInErrorFormatter
 import com.example.ui.components.AgentAvatar
 import com.example.ui.components.accentColor
 import com.example.ui.theme.CrimsonAccent
@@ -286,10 +288,14 @@ fun AuthScreen(onAuthSuccess: () -> Unit) {
                         errorMessage = null
                         Firebase.auth.signInAnonymously()
                             .addOnSuccessListener { onAuthSuccess() }
-                            .addOnFailureListener {
-                                Log.e("Auth", "Guest sign-in failed", it)
+                            .addOnFailureListener { exception ->
+                                Log.e("Auth", "Guest sign-in failed", exception)
                                 busy = false
-                                errorMessage = "Could not start. Check your internet and try again."
+                                val authException = exception as? FirebaseAuthException
+                                errorMessage = GuestSignInErrorFormatter.format(
+                                    errorCode = authException?.errorCode,
+                                    message = exception.message
+                                )
                             }
                     },
                     shape = RoundedCornerShape(14.dp),
