@@ -60,6 +60,7 @@ jobs:
 
       - name: Install and launch on Android 10 emulator
         run: |
+          ADB="$ANDROID_HOME/platform-tools/adb"
           echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
             --name qorix-android-10 \
             --package "system-images;android-29;google_apis;x86_64" \
@@ -72,19 +73,19 @@ jobs:
             -gpu swiftshader_indirect \
             -no-snapshot \
             > /tmp/qorix-emulator.log 2>&1 &
-          adb wait-for-device
+          "$ADB" wait-for-device
           for attempt in $(seq 1 60); do
-            if [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; then
+            if [ "$("$ADB" shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; then
               break
             fi
             sleep 5
           done
-          if [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" != "1" ]; then
+          if [ "$("$ADB" shell getprop sys.boot_completed | tr -d '\r')" != "1" ]; then
             cat /tmp/qorix-emulator.log
             exit 1
           fi
-          adb install app/build/outputs/apk/debug/app-debug.apk
-          adb shell am start -W -n com.aistudio.deepfind.kqvxzm/.IntroActivity
+          "$ADB" install app/build/outputs/apk/debug/app-debug.apk
+          "$ADB" shell am start -W -n com.aistudio.deepfind.kqvxzm/.IntroActivity
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
