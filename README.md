@@ -49,7 +49,7 @@ To install the latest published APK on an Android phone, download [QORIX-v1.0.0-
 
 This is a debug build; Firebase sign-in and other connected services may require your own configuration.
 
-**QORIX 2 is also planned for release.** Its launch details will be announced separately.
+**QORIX 2 launches January 12, 2027.**
 
 ### Requirements
 
