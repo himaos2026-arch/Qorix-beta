@@ -73,7 +73,15 @@ jobs:
             -gpu swiftshader_indirect \
             -no-snapshot \
             > /tmp/qorix-emulator.log 2>&1 &
-          "$ADB" wait-for-device
+          sleep 10
+          if ! pgrep -f 'emulator.*qorix-android-10' >/dev/null; then
+            cat /tmp/qorix-emulator.log
+            exit 1
+          fi
+          if ! timeout 300 "$ADB" wait-for-device; then
+            cat /tmp/qorix-emulator.log
+            exit 1
+          fi
           for attempt in $(seq 1 60); do
             if [ "$("$ADB" shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; then
               break
@@ -84,8 +92,8 @@ jobs:
             cat /tmp/qorix-emulator.log
             exit 1
           fi
-          "$ADB" install app/build/outputs/apk/debug/app-debug.apk
-          "$ADB" shell am start -W -n com.aistudio.deepfind.kqvxzm/.IntroActivity
+          timeout 60 "$ADB" install app/build/outputs/apk/debug/app-debug.apk
+          timeout 60 "$ADB" shell am start -W -n com.aistudio.deepfind.kqvxzm/.IntroActivity
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
