@@ -1,7 +1,7 @@
 package com.example
 
-import com.example.core.MathComputeEngine
 import com.example.core.GuestSignInErrorFormatter
+import com.example.core.MathComputeEngine
 import com.example.domain.AgentCatalog
 import com.example.domain.Department
 import org.junit.Assert.assertEquals
@@ -30,6 +30,16 @@ class DeepfindCoreTest {
         )
 
         assertTrue(message.contains("internet connection"))
+    }
+
+    @Test
+    fun guestSignInReportsOtherFirebaseFailuresWithoutBlamingInternet() {
+        val rateLimited = GuestSignInErrorFormatter.format("ERROR_TOO_MANY_REQUESTS", "blocked")
+        val unknown = GuestSignInErrorFormatter.format("ERROR_INTERNAL_ERROR", "unknown")
+
+        assertTrue(rateLimited.contains("Wait a few minutes"))
+        assertTrue(unknown.contains("ERROR_INTERNAL_ERROR"))
+        assertFalse(unknown.contains("internet"))
     }
 
     @Test

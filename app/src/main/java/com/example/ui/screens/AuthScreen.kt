@@ -66,6 +66,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.core.GuestSignInErrorFormatter
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -85,7 +86,6 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import com.example.ui.theme.EmeraldAccent
 import com.example.domain.AgentCatalog
-import com.example.core.GuestSignInErrorFormatter
 import com.example.ui.components.AgentAvatar
 import com.example.ui.components.accentColor
 import com.example.ui.theme.CrimsonAccent
